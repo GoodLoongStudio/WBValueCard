@@ -36,15 +36,41 @@ Platforms show "credits consumed", not money. This skill converts tokens to CNY 
 
 ## 安装 / Install
 
-把本仓库放到 WorkBuddy 技能目录（用户级全局生效）：
+### 方式一：让 WorkBuddy 自己装（零命令行）
+
+在 WorkBuddy 对话里粘贴：
+
+> 帮我安装这个技能：https://github.com/GoodLoongStudio/value-estimator
+
+### 方式二：一键脚本（推荐）
+
+**macOS / Linux：**
+
+```bash
+# 只装技能（手动触发）
+curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash
+
+# 同时配置 Stop 钩子（每轮自动显示）
+curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash -s -- --with-hook
+```
+
+**Windows PowerShell：**
+
+```powershell
+# 只装技能（手动触发）
+irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1 | iex
+
+# 同时配置 Stop 钩子（每轮自动显示）
+iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1) } -WithHook"
+```
+
+### 方式三：手动 git clone
 
 Put this repo into your WorkBuddy skills directory (user-level, global):
 
 ```bash
 git clone https://github.com/GoodLoongStudio/value-estimator.git ~/.workbuddy/skills/value-estimator
 ```
-
-也可在 WorkBuddy 对话里说"安装这个技能"并把仓库链接发给它。
 
 Or tell WorkBuddy "install this skill" with the repo URL.
 

@@ -39,7 +39,7 @@ Platforms show "credits consumed", not money. This skill converts tokens to CNY 
 Put this repo into your WorkBuddy skills directory (user-level, global):
 
 ```bash
-git clone https://github.com/MaMaster/value-estimator.git ~/.workbuddy/skills/value-estimator
+git clone https://github.com/GoodLoongStudio/value-estimator.git ~/.workbuddy/skills/value-estimator
 ```
 
 也可在 WorkBuddy 对话里说"安装这个技能"并把仓库链接发给它。
@@ -67,9 +67,33 @@ Edit `pricing.json` to change prices or add models (CNY per 1M tokens). Includes
 
 ## 可选：每轮自动显示 / Optional: auto-show every turn
 
-默认需手动触发。要像作者本机那样每轮结束自动弹出，需在 `~/.workbuddy/settings.json` 配一个 Stop 钩子（属于客户端非公开能力，不同版本支持不一，自行评估）。详见 GitHub Discussions。
+默认需手动触发。仓库里附带了 `scripts/stop_hook.py`，把它挂到 WorkBuddy 的 Stop 钩子上，就能在每轮回答结束后自动显示本轮价值。
 
-Manual by default. To auto-show every turn like the author's setup, configure a Stop hook in `~/.workbuddy/settings.json` (client-specific capability, varies by version — use at your own risk).
+Add the included `scripts/stop_hook.py` as a Stop hook in `~/.workbuddy/settings.json`:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.workbuddy/skills/value-estimator/scripts/stop_hook.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+重启 WorkBuddy 后生效。注意：
+
+- 这是客户端未公开文档化的能力，不同版本支持情况不一，请自行评估。
+- 钩子用 `stop_hook_active` 防循环——**不要移除这段判断**，否则会无限循环。
+- 不同对话的 UI 渲染行为可能不同（有的对话可能不显示钩子输出），这属于平台行为，脚本无法控制。
 
 ## 许可 / License
 
@@ -77,4 +101,4 @@ MIT
 
 ## 作者 / Author
 
-MaMaster（古德龙 GoodLoong）
+GoodLoongStudio（古德龙 GoodLoong）

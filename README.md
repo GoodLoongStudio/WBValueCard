@@ -2,6 +2,8 @@
 
 > 让每一次 AI 任务的价值看得见。
 > Make the value of every AI task visible.
+>
+> 适用范围：面向**国内版 WorkBuddy**（`~/.workbuddy/` 目录结构、中文界面）。海外版/其他版本未验证。
 
 一个 WorkBuddy 技能：统计当前任务的 token 用量，按公开大模型 API 刊例价折算成人民币，直观看到这次任务"值多少钱"。
 

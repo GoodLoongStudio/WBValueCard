@@ -97,6 +97,19 @@ Add the included `scripts/stop_hook.py` as a Stop hook in `~/.workbuddy/settings
 - 钩子用 `stop_hook_active` 防循环——**不要移除这段判断**，否则会无限循环。
 - 不同对话的 UI 渲染行为可能不同（有的对话可能不显示钩子输出），这属于平台行为，脚本无法控制。
 
+### Windows 说明
+
+脚本已做 Windows 兼容（路径分隔符、UTF-8 管道、临时目录）。Windows 上：
+
+- 安装路径是 `C:\Users\<用户名>\.workbuddy\skills\value-estimator`。
+- 命令里把 `python3` 换成 `python`（或 `py`），路径用正斜杠或双反斜杠：
+
+```json
+"command": "python C:/Users/<用户名>/.workbuddy/skills/value-estimator/scripts/stop_hook.py"
+```
+
+- 首次测试可直接在命令行里运行 `python scripts\estimate.py --scope turn` 看能否正常输出。
+
 ## 许可 / License
 
 MIT

@@ -17,9 +17,18 @@ from collections import OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PRICING = os.path.join(os.path.dirname(HERE), "pricing.json")
 
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 
 def workspace_to_projname(ws):
-    return ws.strip("/").replace("/", "-") if ws else None
+    if not ws:
+        return None
+    s = ws.replace("\\", "/").rstrip("/")
+    return s.replace(":", "-").replace("/", "-").lstrip("-")
 
 
 def find_latest_session(project_hint=None):

@@ -7,10 +7,19 @@ stdout 输出 {"continue": true, "systemMessage": "<中文 markdown + details>"}
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import estimate
+
+# Windows 默认控制台编码可能是 GBK，统一按 UTF-8 读写管道
+try:
+    sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 # 价值消息显示方式：systemMessage / stderr-warn / stderr-feedback
 SHOW_MODE = "stderr-feedback"
@@ -71,7 +80,8 @@ def build_message(worth, total, groups):
 def log_call(tag, sid="-"):
     try:
         import datetime
-        with open("/tmp/value_estimator_hook.log", "a", encoding="utf-8") as f:
+        log_path = os.path.join(tempfile.gettempdir(), "value_estimator_hook.log")
+        with open(log_path, "a", encoding="utf-8") as f:
             f.write("%s [%s] %s\n" % (datetime.datetime.now().strftime("%H:%M:%S"), sid, tag))
     except Exception:
         pass

@@ -1,0 +1,80 @@
+{
+  "_note": "公开 API 刊例价，单位：人民币元 / 100万 token。可自行编辑增删。缓存价缺省按输入价的 5% 估算。source 仅作标注。",
+  "hy4": {
+    "label": "腾讯混元 Hy4",
+    "input": 6,
+    "output": 18,
+    "cache": 0.3,
+    "source": "腾讯云 TokenHub 刊例价 2026-11"
+  },
+  "hy4-flash": {
+    "label": "腾讯混元 Hy4 Flash",
+    "input": 6,
+    "output": 18,
+    "cache": 0.3,
+    "source": "按 Hy4 同档估算，flash 通常更低"
+  },
+  "hunyuan": {
+    "label": "腾讯混元（通用）",
+    "input": 6,
+    "output": 18,
+    "cache": 0.3,
+    "source": "按 Hy4 刊例价估算"
+  },
+  "claude-sonnet": {
+    "label": "Claude Sonnet 4.x",
+    "input": 21.6,
+    "output": 108,
+    "cache": 2.16,
+    "source": "$3/$15 per 1M，汇率 7.2"
+  },
+  "claude-opus": {
+    "label": "Claude Opus 4.x",
+    "input": 108,
+    "output": 540,
+    "cache": 10.8,
+    "source": "$15/$75 per 1M，汇率 7.2"
+  },
+  "claude-haiku": {
+    "label": "Claude Haiku 4.5",
+    "input": 7.2,
+    "output": 36,
+    "cache": 0.72,
+    "source": "$1/$5 per 1M，汇率 7.2"
+  },
+  "gpt-4o": {
+    "label": "OpenAI GPT-4o",
+    "input": 18,
+    "output": 72,
+    "cache": 9,
+    "source": "$2.5/$10 per 1M，汇率 7.2"
+  },
+  "gpt-5": {
+    "label": "OpenAI GPT-5",
+    "input": 18,
+    "output": 108,
+    "cache": 2.16,
+    "source": "$2.5/$15 per 1M，汇率 7.2"
+  },
+  "deepseek": {
+    "label": "DeepSeek V3/V4",
+    "input": 2,
+    "output": 8,
+    "cache": 0.2,
+    "source": "约 $0.27/$1.1 per 1M，汇率 7.2"
+  },
+  "gemini": {
+    "label": "Google Gemini 2.5 Pro",
+    "input": 9,
+    "output": 72,
+    "cache": 2.16,
+    "source": "$1.25/$10 per 1M，汇率 7.2"
+  },
+  "_default": {
+    "label": "未识别模型（按 Hy4 估算）",
+    "input": 6,
+    "output": 18,
+    "cache": 0.3,
+    "source": "fallback"
+  }
+}

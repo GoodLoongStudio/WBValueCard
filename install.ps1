@@ -1,10 +1,12 @@
 # value-estimator 一键安装脚本 (Windows PowerShell)
+# 默认安装技能 + Stop 钩子（每轮自动显示）
 # 用法:
-#   powershell -ExecutionPolicy Bypass -File install.ps1              # 只装技能
-#   powershell -ExecutionPolicy Bypass -File install.ps1 -WithHook    # 同时配 Stop 钩子
-param([switch]$WithHook)
+#   powershell -ExecutionPolicy Bypass -File install.ps1           # 装技能 + 配 Stop 钩子（默认）
+#   powershell -ExecutionPolicy Bypass -File install.ps1 -NoHook   # 只装技能（手动触发）
+param([switch]$NoHook)
 
 $ErrorActionPreference = "Stop"
+$withHook = -not $NoHook
 $repo = "https://github.com/GoodLoongStudio/value-estimator.git"
 $dest = Join-Path $env:USERPROFILE ".workbuddy\skills\value-estimator"
 
@@ -20,7 +22,7 @@ if (Test-Path (Join-Path $dest ".git")) {
     git clone $repo $dest
 }
 
-if ($WithHook) {
+if ($withHook) {
     $script = @'
 import json, os, sys
 dest = sys.argv[1]

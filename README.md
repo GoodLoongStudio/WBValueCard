@@ -36,32 +36,34 @@ Platforms show "credits consumed", not money. This skill converts tokens to CNY 
 
 ## 安装 / Install
 
+> 安装脚本默认会**同时配好 Stop 钩子**（每轮回答结束自动显示价值），装完重启 WorkBuddy 即生效。
+
 ### 方式一：让 WorkBuddy 自己装（零命令行）
 
 在 WorkBuddy 对话里粘贴：
 
-> 帮我安装这个技能：https://github.com/GoodLoongStudio/value-estimator
+> 帮我安装这个技能，并按 README 配好 Stop 钩子：https://github.com/GoodLoongStudio/value-estimator
 
 ### 方式二：一键脚本（推荐）
 
 **macOS / Linux：**
 
 ```bash
-# 只装技能（手动触发）
+# 装技能 + 配 Stop 钩子（默认，之后每轮自动显示）
 curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash
 
-# 同时配置 Stop 钩子（每轮自动显示）
-curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash -s -- --with-hook
+# 只想装手动版（不配钩子）
+curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash -s -- --no-hook
 ```
 
 **Windows PowerShell：**
 
 ```powershell
-# 只装技能（手动触发）
+# 装技能 + 配 Stop 钩子（默认，之后每轮自动显示）
 irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1 | iex
 
-# 同时配置 Stop 钩子（每轮自动显示）
-iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1) } -WithHook"
+# 只想装手动版（不配钩子）
+iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1) } -NoHook"
 ```
 
 ### 方式三：手动 git clone
@@ -71,6 +73,8 @@ Put this repo into your WorkBuddy skills directory (user-level, global):
 ```bash
 git clone https://github.com/GoodLoongStudio/value-estimator.git ~/.workbuddy/skills/value-estimator
 ```
+
+手动 clone 不会自动配钩子；要自动显示，再运行 `bash ~/.workbuddy/skills/value-estimator/install.sh`（会检测到目录已存在，只补钩子）。
 
 Or tell WorkBuddy "install this skill" with the repo URL.
 
@@ -93,11 +97,11 @@ python3 scripts/estimate.py --scope all              # 整个会话 / whole sess
 
 Edit `pricing.json` to change prices or add models (CNY per 1M tokens). Includes public prices for Hy4, Claude, GPT, DeepSeek, Gemini, etc.
 
-## 可选：每轮自动显示 / Optional: auto-show every turn
+## 每轮自动显示 / Auto-show every turn
 
-默认需手动触发。仓库里附带了 `scripts/stop_hook.py`，把它挂到 WorkBuddy 的 Stop 钩子上，就能在每轮回答结束后自动显示本轮价值。
+一键安装脚本**默认会**把 `scripts/stop_hook.py` 挂到 WorkBuddy 的 Stop 钩子上，每轮回答结束自动显示本轮价值；无需手配。以下是脚本内部做的事情，供参考或手动配置：
 
-Add the included `scripts/stop_hook.py` as a Stop hook in `~/.workbuddy/settings.json`:
+The one-click installer configures this automatically. For reference (or manual setup), the hook is:
 
 ```json
 {

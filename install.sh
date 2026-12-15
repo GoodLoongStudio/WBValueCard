@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # value-estimator 一键安装脚本 (macOS / Linux)
+# 默认安装技能 + Stop 钩子（每轮自动显示）
 # 用法:
-#   bash install.sh            # 只装技能（手动触发）
-#   bash install.sh --with-hook  # 同时配置 Stop 钩子（每轮自动显示）
+#   bash install.sh            # 装技能 + 配 Stop 钩子（默认）
+#   bash install.sh --no-hook  # 只装技能（手动触发）
 set -e
 
 REPO="https://github.com/GoodLoongStudio/value-estimator.git"
 DEST="$HOME/.workbuddy/skills/value-estimator"
-WITH_HOOK=0
-[ "$1" = "--with-hook" ] && WITH_HOOK=1
+WITH_HOOK=1
+for arg in "$@"; do
+  [ "$arg" = "--no-hook" ] && WITH_HOOK=0
+done
 
 mkdir -p "$(dirname "$DEST")"
 

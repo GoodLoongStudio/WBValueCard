@@ -32,10 +32,14 @@ description: 统计当前 WorkBuddy 任务的 token 用量，按公开大模型 
    - 也可显式指定文件：`python3 .../estimate.py /path/to/session.jsonl --scope turn --json`
    - 若自动定位不准：从当前 workspace 路径推导项目目录名（路径里的 `/` 换成 `-`），在 `~/.workbuddy/projects/` 下找对应目录里最新修改的 `.jsonl` 传给脚本。
 
-2. 拿到 JSON 后，用 `show_widget` 渲染价值卡片（Apple 极简风：白/浅灰背景、系统蓝强调、中英双语小标题、0.5px 边框、大留白）。卡片内容：
-   - 主行：`本轮对话价值：¥X，输入 token：N，输出 token：N。`（数字按 K/M 缩写：≥1000 用 `xx.xK`，≥1,000,000 用 `xx.xxM`）
-   - 可展开明细：按模型+渠道分组估值、Token 合计/输入/输出、缓存 read/write/hit rate、reasoning 占比、TPS、耗时、平均首字
-   - 脚注：按公开 API 刊例价估算，非实际扣费
+2. 拿到 JSON 后，用 `show_widget` 渲染价值卡片（Apple 极简风：白/浅灰背景、系统蓝强调、中英双语小标题、0.5px 边框、大留白）。**卡片采用两层折叠**：
+   - **常驻主行**（折叠区外）：`本轮对话价值：¥X，输入 token：N，输出 token：N。`（数字按 K/M 缩写：≥1000 用 `xx.xK`，≥1,000,000 用 `xx.xxM`）
+   - **折叠区**（`<details><summary>展开成本明细 / Cost details</summary>…</details>`，默认收起）：把下列**全部内容**放进折叠区，主行之外不常驻任何明细：
+     - 三张指标卡：缓存命中率、调用次数、耗时
+     - Conversation：按模型+渠道分组估值
+     - Request details：Token 合计/输入/输出、缓存 read/write/hit rate、reasoning 占比、TPS、耗时、平均首字
+     - 脚注：按公开 API 刊例价估算，非实际扣费
+   - 颜色只用 host 提供的 CSS 变量（`--card`、`--muted`、`--border`、`--status-info`、`--muted-foreground`），不硬编码色值。
 
 3. 数值全部取自脚本 JSON（`/worth`、`/total.*`、`/groups`），**不要自行计算或编造**。
 

@@ -103,9 +103,11 @@ python3 scripts/estimate.py --scope all              # 整个会话 / whole sess
 
 ## 自定义 / Customize
 
-编辑 `pricing.json` 调整单价或增删模型（单位：元/百万 token）。内置混元 Hy4、Claude、GPT、DeepSeek、Gemini 等公开价。
+编辑 `pricing.json` 调整单价或增删模型（单位：元/百万 token）。内置 39 个模型档位，覆盖：腾讯混元 Hy4/Hy4 Flash/Hy3、DeepSeek V4.1 Flash/V4 Pro、智谱 GLM 5.x/4.x、Kimi K3/K2、MiniMax M4/M3、Claude Opus/Sonnet/Haiku、GPT-5.x/4o、Gemini 2.5 等公开价。每条带 `source` 标注出处与时段说明。价格截至 2026-12，请定期核对官方页面。
 
-Edit `pricing.json` to change prices or add models (CNY per 1M tokens). Includes public prices for Hy4, Claude, GPT, DeepSeek, Gemini, etc.
+注意：DeepSeek 采用**峰谷定价**，价目表记的是空闲时段价，高峰时段（工作日 9–12、14–18 点）约为 2 倍；混元 Hy4 Flash 刊例价为 0.5/2 元，早期版本曾误按 Hy4 的 6/18 计，已修正。
+
+Edit `pricing.json` to change prices or add models (CNY per 1M tokens). Includes 39 model tiers across Hy4/DeepSeek/GLM/Kimi/MiniMax/Claude/GPT/Gemini, each with a `source` note. Prices as of 2026-12; verify against official pages. DeepSeek uses off-peak prices (peak ≈ 2×).
 
 ## 每轮自动显示 / Auto-show every turn
 

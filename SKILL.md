@@ -40,7 +40,7 @@ description: 统计当前 WorkBuddy 任务的 token 用量，按公开大模型 
      - 明细行标签（每行**中文 + 英文**，不要只写一种）：「Tokens / Token」「Cache breakdown / 缓存明细」「Reasoning / 推理占比」「Latency / 延迟」
      - 明细行数值里的字段同样双语：「合计 / total」「输入 / input」「输出 / output」「命中读取 / read」「写入 / write」「命中率 / hit」「of output / 占输出」「avg TTFT / 平均首字」
      - 脚注：严格用「按公开 API 刊例价估算，非实际扣费；订阅价值为估算，仅统计已记录用量。/ Estimated at public API list prices, not actual charges. Only recorded usage is counted.」
-   - **中英双语是硬性要求**：所有标题、指标卡标签、明细行标签、脚注必须同时出现中文和英文，不能只写其中一种（不同对话曾出现纯中文或纯英文，属渲染时未遵守本规则）。
+   - **语言跟随 WorkBuddy 界面设置**：钩子读取 `~/.workbuddy/app/app-config.json`（或 `argv.json`）的 `locale`。中文环境（`zh-*`）卡片全部用中文；英文环境（`en-*` 等）全部用英文。渲染时以钩子消息里的系统指令为准——它已按当前语言生成好主行与标签要求。**不要中英混用**（纯中文或纯英文，二选一）。
    - 颜色只用 host 提供的 CSS 变量（`--card`、`--muted`、`--border`、`--status-info`、`--muted-foreground`），不硬编码色值。
 
 3. 数值全部取自脚本 JSON（`/worth`、`/total.*`、`/groups`），**不要自行计算或编造**。

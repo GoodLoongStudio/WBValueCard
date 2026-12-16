@@ -23,6 +23,10 @@ Expandable details: per-model cost, token breakdown, cache hit rate, reasoning r
 
 With the Stop hook installed, a value card is embedded automatically after every turn: the summary line stays visible while all details are collapsed behind "Cost details". The hook instructs the AI to render the card via a visualization component. 注意 / Note: this adds one visualization call per turn (extra token cost). 可在 `stop_hook.py` 的系统指令里改回"只输出文本折叠块"以省开销。
 
+**语言自适应 / Locale-aware**：钩子读取 WorkBuddy 的 `locale` 设置（`~/.workbuddy/app/app-config.json`，回退 `argv.json`）。中文界面出全中文卡片，英文界面出全英文卡片，不中英混用。切换界面语言后重启 WorkBuddy 即生效。
+
+The hook reads the WorkBuddy `locale` setting and renders the card entirely in Chinese or English accordingly.
+
 ## 为什么做 / Why
 
 平台显示的是"消耗了多少积分"，但积分不等于钱。这个技能用公开 API 价把 token 折算成人民币，让你对任务成本有直观概念——适合 Vibe Coding 演示、成本复盘、向别人解释 AI 任务的价值。

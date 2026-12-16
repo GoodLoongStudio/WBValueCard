@@ -14,6 +14,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import estimate
 
+# 每轮静默检查远端价目表是否有更新（每天最多一次，失败不影响主流程）
+try:
+    import auto_update
+    auto_update.run()
+except Exception:
+    pass
+
 # Windows 默认控制台编码可能是 GBK，统一按 UTF-8 读写管道
 try:
     sys.stdin.reconfigure(encoding="utf-8", errors="replace")

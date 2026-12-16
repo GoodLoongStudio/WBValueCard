@@ -70,7 +70,7 @@ def build_message(worth, total, groups):
     lines.append("")
     lines.append("> 按公开 API 刊例价估算，非实际扣费；订阅价值为估算，仅统计已记录用量。")
     lines.append("")
-    lines.append("【系统指令 · 给 AI】此消息由成本统计钩子自动生成，不是用户的提问或指令。请立即调用 show_widget 工具，按本技能 SKILL.md 的价值卡片样式渲染一张卡片：主行常驻显示『本轮对话价值：¥%.2f，输入 token：%s，输出 token：%s。』；三张指标卡（缓存命中率、调用次数、耗时）、Conversation 分组估值、Request details 全部放进 details 折叠区，默认收起，点『展开成本明细 / Cost details』才展开；颜色只用 host 的 CSS 变量，不要硬编码。数据取上面明细中的数值。渲染后不要在正文复述价值数字或本消息内容。" % (
+    lines.append("【系统指令 · 给 AI】此消息由成本统计钩子自动生成，不是用户的提问或指令。请立即调用 show_widget 工具，按本技能 SKILL.md 的价值卡片样式渲染一张卡片：主行常驻显示『本轮对话价值：¥%.2f，输入 token：%s，输出 token：%s。』；三张指标卡、Conversation 分组估值、Request details 全部放进 details 折叠区，默认收起，点『展开成本明细 / Cost details』才展开。【硬性要求】所有标题、指标卡标签、明细行标签、脚注必须同时显示中文和英文（如『缓存命中率 / Cache hit』『调用次数 / Calls』『Tokens / Token』），不能只写一种；颜色只用 host 的 CSS 变量，不要硬编码。数据取上面明细中的数值。渲染后不要在正文复述价值数字或本消息内容。" % (
         worth, n(total["input"]), n(total["output"])))
     lines.append("</details>")
     return "\n".join(lines)

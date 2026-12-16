@@ -35,10 +35,12 @@ description: 统计当前 WorkBuddy 任务的 token 用量，按公开大模型 
 2. 拿到 JSON 后，用 `show_widget` 渲染价值卡片（Apple 极简风：白/浅灰背景、系统蓝强调、中英双语小标题、0.5px 边框、大留白）。**本技能已配 Stop 钩子，每轮结束会自动注入一条统计消息并明确要求渲染卡片——收到这类消息时立即渲染，不必等用户开口。** 用户手动说"价值评估"时同样渲染。**卡片采用两层折叠**：
    - **常驻主行**（折叠区外）：`本轮对话价值：¥X，输入 token：N，输出 token：N。`（数字按 K/M 缩写：≥1000 用 `xx.xK`，≥1,000,000 用 `xx.xxM`）
    - **折叠区**（`<details><summary>展开成本明细 / Cost details</summary>…</details>`，默认收起）：把下列**全部内容**放进折叠区，主行之外不常驻任何明细：
-     - 三张指标卡：缓存命中率、调用次数、耗时
-     - Conversation：按模型+渠道分组估值
-     - Request details：Token 合计/输入/输出、缓存 read/write/hit rate、reasoning 占比、TPS、耗时、平均首字
-     - 脚注：按公开 API 刊例价估算，非实际扣费
+     - 三张指标卡：**中文主标 + 英文副标**，严格用「缓存命中率 / Cache hit」「调用次数 / Calls」「耗时 / Time」
+     - 分组标题：严格用「Conversation · 分组估值」和「Request details · 请求明细」
+     - 明细行标签（每行**中文 + 英文**，不要只写一种）：「Tokens / Token」「Cache breakdown / 缓存明细」「Reasoning / 推理占比」「Latency / 延迟」
+     - 明细行数值里的字段同样双语：「合计 / total」「输入 / input」「输出 / output」「命中读取 / read」「写入 / write」「命中率 / hit」「of output / 占输出」「avg TTFT / 平均首字」
+     - 脚注：严格用「按公开 API 刊例价估算，非实际扣费；订阅价值为估算，仅统计已记录用量。/ Estimated at public API list prices, not actual charges. Only recorded usage is counted.」
+   - **中英双语是硬性要求**：所有标题、指标卡标签、明细行标签、脚注必须同时出现中文和英文，不能只写其中一种（不同对话曾出现纯中文或纯英文，属渲染时未遵守本规则）。
    - 颜色只用 host 提供的 CSS 变量（`--card`、`--muted`、`--border`、`--status-info`、`--muted-foreground`），不硬编码色值。
 
 3. 数值全部取自脚本 JSON（`/worth`、`/total.*`、`/groups`），**不要自行计算或编造**。

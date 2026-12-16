@@ -7,7 +7,7 @@ param([switch]$NoHook)
 
 $ErrorActionPreference = "Stop"
 $withHook = -not $NoHook
-$repo = "https://github.com/GoodLoongStudio/value-estimator.git"
+$repo = "https://github.com/GoodLoongStudio/WBValueCard.git"
 $dest = Join-Path $env:USERPROFILE ".workbuddy\skills\value-estimator"
 
 New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null

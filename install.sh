@@ -6,7 +6,7 @@
 #   bash install.sh --no-hook  # 只装技能（手动触发）
 set -e
 
-REPO="https://github.com/GoodLoongStudio/value-estimator.git"
+REPO="https://github.com/GoodLoongStudio/WBValueCard.git"
 DEST="$HOME/.workbuddy/skills/value-estimator"
 WITH_HOOK=1
 for arg in "$@"; do

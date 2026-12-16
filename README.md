@@ -3,6 +3,8 @@
 > 让每一次 AI 任务的价值看得见。
 > Make the value of every AI task visible.
 >
+> 非官方个人项目，与腾讯 WorkBuddy 官方无关。
+>
 > 适用范围：面向**国内版 WorkBuddy**（`~/.workbuddy/` 目录结构、中文界面）。海外版/其他版本未验证。
 
 一个 WorkBuddy 技能：统计当前任务的 token 用量，按公开大模型 API 刊例价折算成人民币，直观看到这次任务"值多少钱"。
@@ -50,7 +52,7 @@ Platforms show "credits consumed", not money. This skill converts tokens to CNY 
 
 在 WorkBuddy 对话里粘贴：
 
-> 帮我安装这个技能，并按 README 配好 Stop 钩子：https://github.com/GoodLoongStudio/value-estimator
+> 帮我安装这个技能，并按 README 配好 Stop 钩子：https://github.com/GoodLoongStudio/WBValueCard
 
 ### 方式二：一键脚本（推荐）
 
@@ -58,20 +60,20 @@ Platforms show "credits consumed", not money. This skill converts tokens to CNY 
 
 ```bash
 # 装技能 + 配 Stop 钩子（默认，之后每轮自动显示）
-curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/WBValueCard/main/install.sh | bash
 
 # 只想装手动版（不配钩子）
-curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.sh | bash -s -- --no-hook
+curl -fsSL https://raw.githubusercontent.com/GoodLoongStudio/WBValueCard/main/install.sh | bash -s -- --no-hook
 ```
 
 **Windows PowerShell：**
 
 ```powershell
 # 装技能 + 配 Stop 钩子（默认，之后每轮自动显示）
-irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/GoodLoongStudio/WBValueCard/main/install.ps1 | iex
 
 # 只想装手动版（不配钩子）
-iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator/main/install.ps1) } -NoHook"
+iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/WBValueCard/main/install.ps1) } -NoHook"
 ```
 
 ### 方式三：手动 git clone
@@ -79,7 +81,7 @@ iex "& { $(irm https://raw.githubusercontent.com/GoodLoongStudio/value-estimator
 Put this repo into your WorkBuddy skills directory (user-level, global):
 
 ```bash
-git clone https://github.com/GoodLoongStudio/value-estimator.git ~/.workbuddy/skills/value-estimator
+git clone https://github.com/GoodLoongStudio/WBValueCard.git ~/.workbuddy/skills/value-estimator
 ```
 
 手动 clone 不会自动配钩子；要自动显示，再运行 `bash ~/.workbuddy/skills/value-estimator/install.sh`（会检测到目录已存在，只补钩子）。

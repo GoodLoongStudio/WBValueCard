@@ -103,11 +103,21 @@ python3 scripts/estimate.py --scope all              # 整个会话 / whole sess
 
 ## 自定义 / Customize
 
-编辑 `pricing.json` 调整单价或增删模型（单位：元/百万 token）。内置 39 个模型档位，覆盖：腾讯混元 Hy4/Hy4 Flash/Hy3、DeepSeek V4.1 Flash/V4 Pro、智谱 GLM 5.x/4.x、Kimi K3/K2、MiniMax M4/M3、Claude Opus/Sonnet/Haiku、GPT-5.x/4o、Gemini 2.5 等公开价。每条带 `source` 标注出处与时段说明。价格截至 2026-12，请定期核对官方页面。
+编辑 `pricing.json` 调整单价或增删模型（单位：元/百万 token）。内置 52 个模型档位，覆盖 WorkBuddy 全部可选模型：腾讯混元 Hy4/Hy4 Flash/Hy3、DeepSeek V4.1 Flash/V4 Pro、智谱 GLM 5.x/4.x、Kimi K3/K2、MiniMax M4/M3、阶跃 Step 5、小米 MiMo、Space Bunny、Claude Opus/Sonnet/Haiku、GPT-5.x/4o、Gemini 2.5 等公开价。每条带 `source` 标注出处与时段说明。价格截至 2026-12，请定期核对官方页面。
 
 注意：DeepSeek 采用**峰谷定价**，价目表记的是空闲时段价，高峰时段（工作日 9–12、14–18 点）约为 2 倍；混元 Hy4 Flash 刊例价为 0.5/2 元，早期版本曾误按 Hy4 的 6/18 计，已修正。
 
-Edit `pricing.json` to change prices or add models (CNY per 1M tokens). Includes 39 model tiers across Hy4/DeepSeek/GLM/Kimi/MiniMax/Claude/GPT/Gemini, each with a `source` note. Prices as of 2026-12; verify against official pages. DeepSeek uses off-peak prices (peak ≈ 2×).
+### 自动同步 / Auto-sync
+
+`scripts/sync_models.py` 会读取 WorkBuddy 本地缓存的**当前可选模型列表**，与价目表对比，报告新增但缺价的模型：
+
+```bash
+python3 scripts/sync_models.py --json     # 机器可读，缺价模型列表
+```
+
+配合一个定时任务（每天一次），流程可以全自动：检测新模型 → 联网查官方 API 价 → 写回 `pricing.json` → 推送 GitHub，**无需人工反复更新**。价格一律按厂商官方刊例价，不使用 WorkBuddy 的 credits 倍率折算。
+
+`scripts/sync_models.py` reads the live model list from WorkBuddy's local cache and reports models missing from the pricing table. Pair it with a daily scheduled task for full auto-sync: detect new models → look up official API prices → update `pricing.json` → push to GitHub. Prices always come from official list prices, never from credit multipliers.
 
 ## 每轮自动显示 / Auto-show every turn
 

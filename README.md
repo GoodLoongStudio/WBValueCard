@@ -19,6 +19,10 @@ A WorkBuddy skill that measures a task's token usage and converts it to CNY at p
 
 Expandable details: per-model cost, token breakdown, cache hit rate, reasoning ratio, TPS, latency.
 
+**自动卡片 / Auto card**：装了 Stop 钩子后，每轮回答结束会自动在对话里嵌入一张价值卡片——主行常驻，明细默认收起，点"展开成本明细 / Cost details"才展开。钩子指令会要求 AI 调用可视化组件渲染这张卡片。
+
+With the Stop hook installed, a value card is embedded automatically after every turn: the summary line stays visible while all details are collapsed behind "Cost details". The hook instructs the AI to render the card via a visualization component. 注意 / Note: this adds one visualization call per turn (extra token cost). 可在 `stop_hook.py` 的系统指令里改回"只输出文本折叠块"以省开销。
+
 ## 为什么做 / Why
 
 平台显示的是"消耗了多少积分"，但积分不等于钱。这个技能用公开 API 价把 token 折算成人民币，让你对任务成本有直观概念——适合 Vibe Coding 演示、成本复盘、向别人解释 AI 任务的价值。

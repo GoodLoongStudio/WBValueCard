@@ -2,12 +2,41 @@
   "_note": "公开 API 刊例价，单位：人民币元 / 100万 token。海外模型按美元价 ×7.2 折算。DeepSeek 采用空闲时段价（高峰时段约为 2 倍，见 source 标注）。价格截至 2026-12，可能变动，请以官方页面为准。可自行编辑增删。",
   "_updated": "2026-12-16",
 
+  "fast-model": {
+    "label": "快速档（路由）",
+    "input": 1,
+    "output": 4,
+    "cache": 0.02,
+    "source": "三档为路由模式、底层模型不固定；按官方定位取轻量档（近似 V4.1 Flash 空闲价）估算"
+  },
+  "balanced-model": {
+    "label": "均衡档（路由）",
+    "input": 6,
+    "output": 18,
+    "cache": 0.3,
+    "source": "三档为路由模式、底层模型不固定；按官方定位取中档（近似 Hy4）估算"
+  },
+  "deep-model": {
+    "label": "极致档（路由）",
+    "input": 20,
+    "output": 100,
+    "cache": 2,
+    "source": "三档为路由模式、底层模型不固定；按官方定位取高档（近似 Kimi K3）估算"
+  },
+
   "hy4-flash": {
     "label": "腾讯混元 Hy4 Flash",
     "input": 0.5,
     "output": 2,
     "cache": 0.02,
     "source": "腾讯云 TokenHub 刊例价 hy4-flash：0.5/2/0.02（此前误按 Hy4 6/18 计，已修正）"
+  },
+  "hy4flash": {
+    "label": "腾讯混元 Hy4 Flash（付费档）",
+    "input": 0.5,
+    "output": 2,
+    "cache": 0.02,
+    "source": "同 hy4-flash，兼容 WorkBuddy 无横线模型 id hy4flash；官方价 0.5/2/0.02"
   },
   "hy4-preview": {
     "label": "腾讯混元 Hy4 Preview",
@@ -36,6 +65,27 @@
     "output": 2,
     "cache": 0.16,
     "source": "Hunyuan-TurboS 历史价 0.8/2，已停服，仅作旧记录兜底"
+  },
+  "step-5": {
+    "label": "阶跃星辰 Step 5",
+    "input": 7,
+    "output": 20,
+    "cache": 0.7,
+    "source": "阶跃星辰官方 platform.stepfun.com：step-5 输入7/缓存命中0.7/输出20"
+  },
+  "mimo-v2.6-pro": {
+    "label": "小米 MiMo V2.6 Pro",
+    "input": 3,
+    "output": 6,
+    "cache": 0.025,
+    "source": "小米官方 mimo.mi.com：MiMo-V2.6-Pro 输入3/缓存命中0.025/输出6"
+  },
+  "space-bunny": {
+    "label": "Space Bunny",
+    "input": 1,
+    "output": 4,
+    "cache": 0.1,
+    "source": "官方确认为 MiniMax M3.1 Flash 早期版，按 MiniMax 官方价 1/4/0.1 计"
   },
 
   "deepseek-v4.1-flash": {
@@ -66,6 +116,20 @@
     "output": 2.8,
     "cache": 0.1,
     "source": "智谱开放平台 GLM-5.3-Flash 刊例价"
+  },
+  "glm-5.4": {
+    "label": "智谱 GLM-5.4",
+    "input": 8,
+    "output": 28,
+    "cache": 2,
+    "source": "官方价目页尚未单列 GLM-5.4，按同系旗舰 GLM-5.3 档估算，属偏保守值"
+  },
+  "glm-5.0-turbo": {
+    "label": "智谱 GLM-5.0 Turbo",
+    "input": 5,
+    "output": 22,
+    "cache": 1.2,
+    "source": "智谱开放平台 GLM-5-Turbo 短上下文(<32K)价"
   },
   "glm-5.3": {
     "label": "智谱 GLM-5.3",
@@ -116,6 +180,13 @@
     "cache": 0.25,
     "source": "智谱开放平台 GLM-4.6 刊例价；国际站同档 $0.6/$2.2"
   },
+  "glm-4.6v": {
+    "label": "智谱 GLM-4.6V",
+    "input": 2.16,
+    "output": 6.48,
+    "cache": 0.4,
+    "source": "智谱国际站 GLM-4.6V $0.3/$0.9 ×7.2；缓存按同系 0.4 估"
+  },
   "glm": {
     "label": "智谱 GLM（其他）",
     "input": 2,
@@ -152,6 +223,20 @@
     "cache": 1.1,
     "source": "Moonshot 官方 K2.6 刊例价"
   },
+  "kimi-k2.8": {
+    "label": "Kimi K2.8 Preview",
+    "input": 6.5,
+    "output": 27,
+    "cache": 1.1,
+    "source": "官方未单列 K2.8 价，按同系 K2.6 档估算"
+  },
+  "kimi-k2.5": {
+    "label": "Kimi K2.5",
+    "input": 6.5,
+    "output": 27,
+    "cache": 1.1,
+    "source": "官方价目页未单列 K2.5，按同系 K2.6 档估算"
+  },
   "kimi": {
     "label": "Kimi（其他）",
     "input": 6.5,
@@ -180,6 +265,13 @@
     "output": 8.4,
     "cache": 0.42,
     "source": "MiniMax 官方 M3 永久 5 折后价（≤512K 输入档）"
+  },
+  "minimax-m2.5": {
+    "label": "MiniMax M2.5",
+    "input": 2.16,
+    "output": 8.64,
+    "cache": 0.3,
+    "source": "官方价目页已无 M2.5，按第三方口径 $0.3/$1.2 ×7.2 估算"
   },
   "minimax": {
     "label": "MiniMax（其他）",

@@ -129,14 +129,31 @@ The one-click installer configures this automatically. For reference (or manual 
 
 ### Windows 说明
 
-脚本已做 Windows 兼容（路径分隔符、UTF-8 管道、临时目录）。Windows 上：
+脚本已做 Windows 兼容（路径分隔符、UTF-8 管道、临时目录）。安装路径是 `C:\Users\<用户名>\.workbuddy\skills\value-estimator`。
 
-- 安装路径是 `C:\Users\<用户名>\.workbuddy\skills\value-estimator`。
-- 命令里把 `python3` 换成 `python`（或 `py`），路径用正斜杠或双反斜杠：
+**重要：钩子命令绝不能用裸 `python`。** 平台启动钩子时的 shell 环境 PATH 与用户交互 shell 不同，裸 `python` 可能命中 Microsoft Store 占位符（`C:\Users\<用户名>\AppData\Local\Microsoft\WindowsApps\python.exe`），进程以退出码 49 结束，脚本根本不执行——表现为“手动说价值评估正常，但每轮自动显示一直无效”。
+
+`install.ps1` 会自动探测并按以下顺序选用真实解释器，把**绝对路径**写进钩子命令：
+
+1. WorkBuddy 内置 Python：`~/.workbuddy/binaries/python/versions/*/python.exe`
+2. `py -3`（若安装了 py launcher）
+3. 常规安装目录（`%LOCALAPPDATA%\Programs\Python\*`、`C:\Python*`），并排除 WindowsApps 占位符
+
+手动配置的命令形如：
 
 ```json
-"command": "python C:/Users/<用户名>/.workbuddy/skills/value-estimator/scripts/stop_hook.py"
+"command": "\"C:/Users/<用户名>/.workbuddy/binaries/python/versions/3.13.12/python.exe\" \"C:/Users/<用户名>/.workbuddy/skills/value-estimator/scripts/stop_hook.py\""
 ```
+
+**已经装过但钩子无效**：重新运行一次一键安装脚本即可，脚本会把旧的坏命令自动替换成绝对路径（幂等，不会重复添加）。
+
+要确认本机裸 `python` 是否可信，可在命令行运行：
+
+```powershell
+Get-Command python | Select-Object -ExpandProperty Source
+```
+
+若输出包含 `WindowsApps`，说明裸 `python` 不可用，钩子必须用绝对路径。
 
 - 首次测试可直接在命令行里运行 `python scripts\estimate.py --scope turn` 看能否正常输出。
 

@@ -22,11 +22,60 @@ if (Test-Path (Join-Path $dest ".git")) {
     git clone $repo $dest
 }
 
+# 钩子由 HookExecutor 启动, 其 PATH 与当前 shell 不同:
+# 裸 python 可能命中 WindowsApps 的 Microsoft Store 占位符(退出码 49, 脚本不执行)。
+# 因此必须把绝对解释器路径写进钩子命令。
+function Resolve-Python {
+    $wbRoot = Join-Path $env:USERPROFILE ".workbuddy\binaries\python\versions"
+    if (Test-Path $wbRoot) {
+        $exe = Get-ChildItem -Path $wbRoot -Directory -ErrorAction SilentlyContinue |
+               Where-Object { $_.Name -match '^\d' } |
+               Sort-Object { try { [version]$_.Name } catch { [version]'0.0' } } -Descending |
+               ForEach-Object { Join-Path $_.FullName 'python.exe' } |
+               Where-Object { Test-Path $_ } |
+               Select-Object -First 1
+        if ($exe) { return @{ exe = $exe; launch = '"' + $exe.Replace('\', '/') + '"' } }
+    }
+
+    $pyCmd = Get-Command py -ErrorAction SilentlyContinue
+    if ($pyCmd) { return @{ exe = $pyCmd.Source; launch = 'py -3'; args = @('-3') } }
+
+    $cands = @()
+    $prog = Join-Path $env:LOCALAPPDATA "Programs\Python"
+    if (Test-Path $prog) {
+        $cands += Get-ChildItem -Path $prog -Directory -ErrorAction SilentlyContinue |
+                  ForEach-Object { Join-Path $_.FullName 'python.exe' }
+    }
+    $cands += Get-ChildItem "C:\Python*" -Directory -ErrorAction SilentlyContinue |
+              ForEach-Object { Join-Path $_.FullName 'python.exe' }
+    $cands += (Get-Command python -ErrorAction SilentlyContinue |
+               Where-Object { $_.Source -notlike '*WindowsApps*' } |
+               Select-Object -ExpandProperty Source)
+    foreach ($c in $cands) {
+        if ($c -and (Test-Path $c)) {
+            return @{ exe = $c; launch = '"' + $c.Replace('\', '/') + '"' }
+        }
+    }
+    return $null
+}
+
 if ($withHook) {
+    $py = Resolve-Python
+    if (-not $py) {
+        Write-Warning "未找到可用的 Python 解释器, 跳过钩子配置。请安装 Python 后重新运行本脚本。"
+        Write-Host ""
+        Write-Host "技能已安装: $dest"
+        Write-Host "在 WorkBuddy 里说「价值评估」仍可手动使用。"
+        return
+    }
+
+    $hookScript = $dest.Replace('\', '/') + '/scripts/stop_hook.py'
+    $cmd = $py.launch + ' "' + $hookScript + '"'
+    Write-Host "-> 使用解释器: $($py.exe)"
+
     $script = @'
 import json, os, sys
-dest = sys.argv[1]
-cmd = 'python "%s/scripts/stop_hook.py"' % dest.replace('\\', '/')
+dest, cmd = sys.argv[1], sys.argv[2]
 for name in ('.workbuddy', '.codebuddy'):
     path = os.path.join(os.path.expanduser('~'), name, 'settings.json')
     if not os.path.isdir(os.path.dirname(path)):
@@ -35,18 +84,32 @@ for name in ('.workbuddy', '.codebuddy'):
         d = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
     except Exception:
         d = {}
-    stop = d.setdefault('hooks', {}).setdefault('Stop', [])
-    if any(h.get('command') == cmd for g in stop for h in g.get('hooks', [])):
-        print('  %s: already exists, skipped' % path)
-        continue
-    stop.append({'hooks': [{'type': 'command', 'command': cmd, 'timeout': 30}]})
+    hooks = d.setdefault('hooks', {})
+    stop = hooks.setdefault('Stop', [])
+    new_entry = {'hooks': [{'type': 'command', 'command': cmd, 'timeout': 30}]}
+    kept, replaced = [], False
+    for g in stop:
+        hs = g.get('hooks', []) if isinstance(g, dict) else []
+        if any('stop_hook.py' in h.get('command', '') for h in hs if isinstance(h, dict)):
+            if not replaced:
+                kept.append(new_entry)
+                replaced = True
+            continue
+        kept.append(g)
+    if not replaced:
+        kept.append(new_entry)
+    hooks['Stop'] = kept
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
-    print('  %s: Stop hook added' % path)
+    print('  %s: Stop hook %s' % (path, 'updated' if replaced else 'added'))
 '@
     $tmp = Join-Path $env:TEMP "ve_install_hook.py"
     [System.IO.File]::WriteAllText($tmp, $script, (New-Object System.Text.UTF8Encoding($false)))
-    python $tmp $dest
+    if ($py.args) {
+        & $py.exe -3 $tmp $dest $cmd
+    } else {
+        & $py.exe $tmp $dest $cmd
+    }
     Remove-Item $tmp -ErrorAction SilentlyContinue
     Write-Host "-> 钩子已配置, 请重启 WorkBuddy 生效"
 }

@@ -32,7 +32,7 @@ description: 统计当前 WorkBuddy 任务的 token 用量，按公开大模型 
    - 也可显式指定文件：`python3 .../estimate.py /path/to/session.jsonl --scope turn --json`
    - 若自动定位不准：从当前 workspace 路径推导项目目录名（路径里的 `/` 换成 `-`），在 `~/.workbuddy/projects/` 下找对应目录里最新修改的 `.jsonl` 传给脚本。
 
-2. 拿到 JSON 后，用 `show_widget` 渲染价值卡片（Apple 极简风：白/浅灰背景、系统蓝强调、中英双语小标题、0.5px 边框、大留白）。**卡片采用两层折叠**：
+2. 拿到 JSON 后，用 `show_widget` 渲染价值卡片（Apple 极简风：白/浅灰背景、系统蓝强调、中英双语小标题、0.5px 边框、大留白）。**本技能已配 Stop 钩子，每轮结束会自动注入一条统计消息并明确要求渲染卡片——收到这类消息时立即渲染，不必等用户开口。** 用户手动说"价值评估"时同样渲染。**卡片采用两层折叠**：
    - **常驻主行**（折叠区外）：`本轮对话价值：¥X，输入 token：N，输出 token：N。`（数字按 K/M 缩写：≥1000 用 `xx.xK`，≥1,000,000 用 `xx.xxM`）
    - **折叠区**（`<details><summary>展开成本明细 / Cost details</summary>…</details>`，默认收起）：把下列**全部内容**放进折叠区，主行之外不常驻任何明细：
      - 三张指标卡：缓存命中率、调用次数、耗时

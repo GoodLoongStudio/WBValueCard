@@ -109,15 +109,11 @@ python3 scripts/estimate.py --scope all              # 整个会话 / whole sess
 
 ### 自动同步 / Auto-sync
 
-`scripts/sync_models.py` 会读取 WorkBuddy 本地缓存的**当前可选模型列表**，与价目表对比，报告新增但缺价的模型：
+安装脚本会额外注册一个 **SessionStart 钩子**：每次启动 WorkBuddy 时静默执行 `scripts/auto_update.py --quiet`，自动做两件事——`git pull --ff-only` 拉取最新技能代码、拉取最新 `pricing.json`。普通用户**不需要 GitHub 账号或推送权限**，只管装完用；更新失败会静默回退到本地版本，不影响使用。
 
-```bash
-python3 scripts/sync_models.py --json     # 机器可读，缺价模型列表
-```
+维护端（有推送权限的人）用 `scripts/sync_models.py` 读取 WorkBuddy 本地缓存的当前可选模型列表，对比价目表找出新增缺价模型；配合定时任务自动查官方 API 价 → 写回 `pricing.json` → 推送 GitHub，用户端下次启动即自动拿到。
 
-配合一个定时任务（每天一次），流程可以全自动：检测新模型 → 联网查官方 API 价 → 写回 `pricing.json` → 推送 GitHub，**无需人工反复更新**。价格一律按厂商官方刊例价，不使用 WorkBuddy 的 credits 倍率折算。
-
-`scripts/sync_models.py` reads the live model list from WorkBuddy's local cache and reports models missing from the pricing table. Pair it with a daily scheduled task for full auto-sync: detect new models → look up official API prices → update `pricing.json` → push to GitHub. Prices always come from official list prices, never from credit multipliers.
+The installer also registers a **SessionStart hook** that silently runs `scripts/auto_update.py --quiet` on every WorkBuddy launch: `git pull --ff-only` for the latest skill code plus the latest `pricing.json`. End users need no GitHub account or push rights. On the maintainer side, `scripts/sync_models.py` compares the live local model list against the pricing table; a scheduled task looks up official API prices and pushes updates. Prices always come from official list prices, never from credit multipliers.
 
 ## 每轮自动显示 / Auto-show every turn
 
@@ -134,6 +130,17 @@ The one-click installer configures this automatically. For reference (or manual 
           {
             "type": "command",
             "command": "python3 ~/.workbuddy/skills/value-estimator/scripts/stop_hook.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.workbuddy/skills/value-estimator/scripts/auto_update.py --quiet",
             "timeout": 30
           }
         ]

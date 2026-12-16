@@ -88,5 +88,6 @@ def run(force=False):
 
 if __name__ == "__main__":
     updated = run(force="--force" in sys.argv)
-    print("价目表已更新" if updated else "无需更新或更新失败")
+    if "--quiet" not in sys.argv:
+        print("价目表已更新" if updated else "无需更新或更新失败")
     sys.exit(0)

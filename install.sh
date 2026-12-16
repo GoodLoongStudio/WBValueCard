@@ -28,7 +28,11 @@ fi
 if [ "$WITH_HOOK" = "1" ]; then
   python3 - "$DEST" <<'PY'
 import json, os, sys
-dest, cmd = sys.argv[1], "python3 %s/scripts/stop_hook.py" % sys.argv[1]
+dest = sys.argv[1]
+cmds = {
+    "Stop": ("stop_hook.py", "python3 %s/scripts/stop_hook.py" % dest),
+    "SessionStart": ("auto_update.py", 'python3 "%s/scripts/auto_update.py" --quiet' % dest),
+}
 for name in (".workbuddy", ".codebuddy"):
     path = os.path.expanduser("~/%s/settings.json" % name)
     if not os.path.isdir(os.path.dirname(path)):
@@ -38,23 +42,24 @@ for name in (".workbuddy", ".codebuddy"):
     except Exception:
         d = {}
     hooks = d.setdefault("hooks", {})
-    stop = hooks.setdefault("Stop", [])
-    new_entry = {"hooks": [{"type": "command", "command": cmd, "timeout": 30}]}
-    kept, replaced = [], False
-    for g in stop:
-        hs = g.get("hooks", []) if isinstance(g, dict) else []
-        if any("stop_hook.py" in h.get("command", "") for h in hs if isinstance(h, dict)):
-            if not replaced:
-                kept.append(new_entry)
-                replaced = True
-            continue
-        kept.append(g)
-    if not replaced:
-        kept.append(new_entry)
-    hooks["Stop"] = kept
+    for event, (marker, cmd) in cmds.items():
+        entries = hooks.setdefault(event, [])
+        new_entry = {"hooks": [{"type": "command", "command": cmd, "timeout": 30}]}
+        kept, replaced = [], False
+        for g in entries:
+            hs = g.get("hooks", []) if isinstance(g, dict) else []
+            if any(marker in h.get("command", "") for h in hs if isinstance(h, dict)):
+                if not replaced:
+                    kept.append(new_entry)
+                    replaced = True
+                continue
+            kept.append(g)
+        if not replaced:
+            kept.append(new_entry)
+        hooks[event] = kept
+        print("  %s: %s hook %s" % (path, event, "updated" if replaced else "added"))
     with open(path, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
-    print("  %s: Stop hook %s" % (path, "updated" if replaced else "added"))
 PY
   echo "→ 钩子已配置，请重启 WorkBuddy 生效"
 fi

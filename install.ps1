@@ -71,11 +71,14 @@ if ($withHook) {
 
     $hookScript = $dest.Replace('\', '/') + '/scripts/stop_hook.py'
     $cmd = $py.launch + ' "' + $hookScript + '"'
+    $autoScript = $dest.Replace('\', '/') + '/scripts/auto_update.py'
+    $autoCmd = $py.launch + ' "' + $autoScript + '" --quiet'
     Write-Host "-> 使用解释器: $($py.exe)"
 
     $script = @'
 import json, os, sys
-dest, cmd = sys.argv[1], sys.argv[2]
+dest, stop_cmd, auto_cmd = sys.argv[1], sys.argv[2], sys.argv[3]
+cmds = {'Stop': ('stop_hook.py', stop_cmd), 'SessionStart': ('auto_update.py', auto_cmd)}
 for name in ('.workbuddy', '.codebuddy'):
     path = os.path.join(os.path.expanduser('~'), name, 'settings.json')
     if not os.path.isdir(os.path.dirname(path)):
@@ -85,30 +88,31 @@ for name in ('.workbuddy', '.codebuddy'):
     except Exception:
         d = {}
     hooks = d.setdefault('hooks', {})
-    stop = hooks.setdefault('Stop', [])
-    new_entry = {'hooks': [{'type': 'command', 'command': cmd, 'timeout': 30}]}
-    kept, replaced = [], False
-    for g in stop:
-        hs = g.get('hooks', []) if isinstance(g, dict) else []
-        if any('stop_hook.py' in h.get('command', '') for h in hs if isinstance(h, dict)):
-            if not replaced:
-                kept.append(new_entry)
-                replaced = True
-            continue
-        kept.append(g)
-    if not replaced:
-        kept.append(new_entry)
-    hooks['Stop'] = kept
+    for event, (marker, cmd) in cmds.items():
+        entries = hooks.setdefault(event, [])
+        new_entry = {'hooks': [{'type': 'command', 'command': cmd, 'timeout': 30}]}
+        kept, replaced = [], False
+        for g in entries:
+            hs = g.get('hooks', []) if isinstance(g, dict) else []
+            if any(marker in h.get('command', '') for h in hs if isinstance(h, dict)):
+                if not replaced:
+                    kept.append(new_entry)
+                    replaced = True
+                continue
+            kept.append(g)
+        if not replaced:
+            kept.append(new_entry)
+        hooks[event] = kept
+        print('  %s: %s hook %s' % (path, event, 'updated' if replaced else 'added'))
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
-    print('  %s: Stop hook %s' % (path, 'updated' if replaced else 'added'))
 '@
     $tmp = Join-Path $env:TEMP "ve_install_hook.py"
     [System.IO.File]::WriteAllText($tmp, $script, (New-Object System.Text.UTF8Encoding($false)))
     if ($py.args) {
-        & $py.exe -3 $tmp $dest $cmd
+        & $py.exe -3 $tmp $dest $cmd $autoCmd
     } else {
-        & $py.exe $tmp $dest $cmd
+        & $py.exe $tmp $dest $cmd $autoCmd
     }
     Remove-Item $tmp -ErrorAction SilentlyContinue
     Write-Host "-> 钩子已配置, 请重启 WorkBuddy 生效"

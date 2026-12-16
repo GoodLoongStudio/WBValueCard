@@ -18,12 +18,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PRICING = os.path.join(os.path.dirname(HERE), "pricing.json")
 
 try:
-    import auto_update
-    auto_update.run()
-except Exception:
-    pass
-
-try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
